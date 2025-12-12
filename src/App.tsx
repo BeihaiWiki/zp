@@ -8,7 +8,6 @@ import Projects from './pages/Projects';
 import Blog from './pages/Blog';
 import About from './pages/About';
 import ThreeScene from './components/ui/ThreeScene';
-import ScrollIndicator from './components/ui/ScrollIndicator';
 import LoadingScreen from './components/ui/LoadingScreen';
 import './styles/globals.css';
 
@@ -42,9 +41,6 @@ const App: React.FC = () => {
 
         {/* 加载屏幕 */}
         {isLoading && <LoadingScreen isLoading={isLoading} />}
-
-        {/* 调试信息 - 滚动指示器 */}
-        <ScrollIndicator />
 
         {/* 导航栏 */}
         <Navbar />

@@ -11,7 +11,16 @@ const Navbar: React.FC = () => {
 
   // 处理锚点点击，实现平滑滚动
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
-    if (path.startsWith('#')) {
+    // 如果是首页链接或者在首页上点击首页
+    if (path === '/' && location.pathname === '/') {
+      e.preventDefault();
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+      // 关闭移动端菜单
+      setIsMobileMenuOpen(false);
+    } else if (path.startsWith('#')) {
       e.preventDefault();
       const element = document.querySelector(path);
       if (element) {
