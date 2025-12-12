@@ -1,10 +1,11 @@
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
-// 引入后期处理模块
-import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer';
-import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass';
-import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass';
 
+// 这些模块是 three.js 自带的，不需要额外 npm install 其他包
+// 在 Vite 中通常可以直接这样引入
+import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 const SaturnScene: React.FC = () => {
   const mountRef = useRef<HTMLDivElement>(null);
 
