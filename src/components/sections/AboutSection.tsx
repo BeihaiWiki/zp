@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { User, MapPin, Calendar, Award, ArrowRight } from 'lucide-react';
+import { User, MapPin, Calendar, ArrowRight } from 'lucide-react';
 
 const AboutSection: React.FC = () => {
   const experiences = [

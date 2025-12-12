@@ -15,7 +15,7 @@ const Footer: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* 左侧 - 个人信息 */}
           <div className="space-y-3">
-            <h3 className="text-2xl font-bold text-gradient">YX</h3>
+            <h3 className="text-2xl font-bold text-gradient">YYH</h3>
             <p className="text-dark-text-secondary text-sm leading-relaxed">
               全栈开发工程师，专注于创造优雅的数字体验。
               热衷于探索新技术，构建有影响力的产品。

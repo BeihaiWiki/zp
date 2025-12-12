@@ -1,24 +1,13 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
-import { ArrowDown, Download, Sparkles, Code, Zap, Palette } from 'lucide-react';
-import TypewriterText from '../components/ui/TypewriterText';
+import { Code, Zap, Palette } from 'lucide-react';
 import HeroSection from '../components/sections/HeroSection';
 import AboutSection from '../components/sections/AboutSection';
 import SkillsSection from '../components/sections/SkillsSection';
-import ProjectsPreview from '../components/sections/ProjectsPreview';
-import BlogPreview from '../components/sections/BlogPreview';
 import ContactSection from '../components/sections/ContactSection';
 import PortfolioShowcase from '../components/sections/PortfolioShowcase';
 
 const Home: React.FC = () => {
-  const [scrollY, setScrollY] = useState(0);
-
-  useEffect(() => {
-    const handleScroll = () => setScrollY(window.scrollY);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   return (
     <div className="min-h-screen">

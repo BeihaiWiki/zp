@@ -1,7 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
-import { Download, Play, Sparkles, Mail, Globe } from 'lucide-react';
+import { Sparkles, Mail, Globe } from 'lucide-react';
 import TypewriterText from '../ui/TypewriterText';
 
 const HeroSection: React.FC = () => {
@@ -73,7 +72,7 @@ const HeroSection: React.FC = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
         >
-          <span className="block text-gradient">Hi, 我是 YX</span>
+          <span className="block text-gradient">Hi, 我是 YYH</span>
           <span className="block text-dark-text-primary">
             <TypewriterText
               words={[

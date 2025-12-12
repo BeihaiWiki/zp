@@ -7,15 +7,15 @@ const PortfolioShowcase: React.FC = () => {
     {
       title: '基于多模态融合的电影推荐系统',
       description: '基于用户画像和多模态数据（文本、图像、音频）进行个性化电影推荐，并且制作了美观的前端界面',
-      image: 'https://images.unsplash.com/photo-1677442135722-5f1a1d2a6c84?w=800&q=80',
+      image: 'https://piccode.beihai.wiki/image/project/movie-recommender/movie_01.webp',
       tech: ['SpringBoot', 'Redis', 'Mysql', 'Minio', 'FFmpeg', 'LLM', 'Python', 'Flask'],
       github: 'https://github.com',
-      demo: 'https://example.com'
+      demo: 'https://blog.beihai.wiki'
     },
     {
       title: 'Delirium-LLM 辅助医疗诊断系统',
       description: '基于MIMIC和eICU数据进行，训练LightGBM模型，用于辅助医生进行谵妄分类诊断',
-      image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80',
+      image: 'https://piccode.beihai.wiki/image/project/delirium-ai/delirium_02.webp',
       tech: ['Python', 'LightGBM', 'Shap', 'Flask', 'Vue3'],
       github: 'https://github.com/BeihaiWiki/DeliriumQuadClassifier',
       demo: 'https://delirium.icu'

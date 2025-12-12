@@ -1,5 +1,5 @@
 import React from 'react';
-import { Mail, MessageSquare, ArrowRight, Phone } from 'lucide-react';
+import { Mail, Phone } from 'lucide-react';
 
 const ContactSection: React.FC = () => {
   return (

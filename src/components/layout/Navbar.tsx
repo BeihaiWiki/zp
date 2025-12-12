@@ -101,7 +101,7 @@ const Navbar: React.FC = () => {
               data-cursor-hover
               data-cursor-text="Home"
             >
-              YX
+              YYH
             </Link>
 
             {/* Desktop Navigation */}
