@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ArrowDown, Download, Play, Sparkles } from 'lucide-react';
+import { Download, Play, Sparkles } from 'lucide-react';
 import TypewriterText from '../ui/TypewriterText';
 
 const HeroSection: React.FC = () => {
@@ -134,15 +134,7 @@ const HeroSection: React.FC = () => {
           animate={{ opacity: 1 }}
           transition={{ delay: 0.8 }}
         >
-          <motion.div
-            animate={{ y: [0, 10, 0] }}
-            transition={{ duration: 2, repeat: Infinity }}
-            className="flex flex-col items-center text-dark-text-secondary"
-          >
-            <span className="text-sm mb-2">向下滚动</span>
-            <ArrowDown className="w-5 h-5" />
           </motion.div>
-        </motion.div>
       </motion.div>
 
       {/* 装饰性几何图形 */}

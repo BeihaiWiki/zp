@@ -8,6 +8,22 @@ const Navbar: React.FC = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const location = useLocation();
 
+  // 处理锚点点击，实现平滑滚动
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
+    if (path.startsWith('#')) {
+      e.preventDefault();
+      const element = document.querySelector(path);
+      if (element) {
+        element.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+        // 关闭移动端菜单
+        setIsMobileMenuOpen(false);
+      }
+    }
+  };
+
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
@@ -18,9 +34,10 @@ const Navbar: React.FC = () => {
 
   const navItems = [
     { name: '首页', path: '/' },
-    { name: '关于', path: '/about' },
-    { name: '项目', path: '/projects' },
-    { name: '博客', path: '/blog' },
+    { name: '关于', path: '#about' },
+    { name: '项目', path: '#projects' },
+    { name: '技能', path: '#skills' },
+    { name: '联系', path: '#contact' },
   ];
 
   const socialLinks = [
@@ -56,17 +73,18 @@ const Navbar: React.FC = () => {
             {/* Desktop Navigation */}
             <div className="hidden md:flex items-center space-x-8">
               {navItems.map((item) => (
-                <Link
+                <a
                   key={item.name}
-                  to={item.path}
+                  href={item.path}
+                  onClick={(e) => handleNavClick(e, item.path)}
                   className={`relative text-sm font-medium transition-colors hover:text-accent-purple ${
-                    location.pathname === item.path ? 'text-accent-purple' : 'text-dark-text-secondary'
+                    (location.pathname === item.path || (item.path.startsWith('#') && location.pathname === '/')) ? 'text-accent-purple' : 'text-dark-text-secondary'
                   }`}
                   data-cursor-hover
                   data-cursor-text={item.name}
                 >
                   {item.name}
-                  {location.pathname === item.path && (
+                  {(location.pathname === item.path || (item.path.startsWith('#') && location.pathname === '/')) && (
                     <motion.div
                       layoutId="nav-underline"
                       className="absolute -bottom-1 left-0 right-0 h-0.5 bg-gradient-primary"
@@ -74,7 +92,7 @@ const Navbar: React.FC = () => {
                       transition={{ type: "spring", stiffness: 500, damping: 30 }}
                     />
                   )}
-                </Link>
+                </a>
               ))}
             </div>
 
@@ -124,16 +142,16 @@ const Navbar: React.FC = () => {
         >
           <div className="px-6 py-4 space-y-3">
             {navItems.map((item) => (
-              <Link
+              <a
                 key={item.name}
-                to={item.path}
+                href={item.path}
+                onClick={(e) => handleNavClick(e, item.path)}
                 className={`block py-2 text-sm font-medium transition-colors hover:text-accent-purple ${
-                  location.pathname === item.path ? 'text-accent-purple' : 'text-dark-text-secondary'
+                  (location.pathname === item.path || (item.path.startsWith('#') && location.pathname === '/')) ? 'text-accent-purple' : 'text-dark-text-secondary'
                 }`}
-                onClick={() => setIsMobileMenuOpen(false)}
               >
                 {item.name}
-              </Link>
+              </a>
             ))}
             <div className="flex items-center space-x-3 pt-4">
               {socialLinks.map((link) => (

@@ -1,8 +1,7 @@
 import React from 'react';
-import { Github, Linkedin, Mail, Heart, ExternalLink } from 'lucide-react';
+import { Github, Linkedin, Mail } from 'lucide-react';
 
 const Footer: React.FC = () => {
-  const currentYear = new Date().getFullYear();
 
   const socialLinks = [
     { icon: Github, href: 'https://github.com/yourusername', label: 'GitHub' },
@@ -12,10 +11,10 @@ const Footer: React.FC = () => {
 
   return (
     <footer className="relative z-10 glass border-t border-glass-border">
-      <div className="container mx-auto px-6 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div className="container mx-auto px-6 py-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* 左侧 - 个人信息 */}
-          <div className="space-y-4">
+          <div className="space-y-3">
             <h3 className="text-2xl font-bold text-gradient">YX</h3>
             <p className="text-dark-text-secondary text-sm leading-relaxed">
               全栈开发工程师，专注于创造优雅的数字体验。
@@ -39,7 +38,7 @@ const Footer: React.FC = () => {
           </div>
 
           {/* 中间 - 快速链接 */}
-          <div className="space-y-4">
+          <div className="space-y-3">
             <h4 className="text-lg font-semibold text-dark-text-primary">快速链接</h4>
             <ul className="space-y-2">
               <li>
@@ -66,7 +65,7 @@ const Footer: React.FC = () => {
           </div>
 
           {/* 右侧 - 最新动态 */}
-          <div className="space-y-4">
+          <div className="space-y-3">
             <h4 className="text-lg font-semibold text-dark-text-primary">最新动态</h4>
             <div className="space-y-3">
               <div className="flex items-start space-x-3">
@@ -83,39 +82,6 @@ const Footer: React.FC = () => {
                   <p className="text-xs text-dark-text-secondary">2024年11月</p>
                 </div>
               </div>
-            </div>
-          </div>
-        </div>
-
-        {/* 底部版权信息 */}
-        <div className="mt-12 pt-8 border-t border-glass-border">
-          <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-            <p className="text-sm text-dark-text-secondary">
-              © {currentYear} YX. All rights reserved.
-            </p>
-            <div className="flex items-center space-x-4 text-sm text-dark-text-secondary">
-              <span>
-                Made with <Heart className="inline w-4 h-4 text-red-500 mx-1" /> using
-              </span>
-              <a
-                href="https://react.dev"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-accent-purple transition-colors flex items-center space-x-1"
-              >
-                <span>React</span>
-                <ExternalLink className="w-3 h-3" />
-              </a>
-              <span>&</span>
-              <a
-                href="https://tailwindcss.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-accent-purple transition-colors flex items-center space-x-1"
-              >
-                <span>Tailwind CSS</span>
-                <ExternalLink className="w-3 h-3" />
-              </a>
             </div>
           </div>
         </div>

@@ -36,7 +36,7 @@ const AboutSection: React.FC = () => {
   ];
 
   return (
-    <section className="py-20 relative">
+    <section id="about" className="py-20 relative">
       <div className="container mx-auto px-6">
         {/* 标题 */}
         <motion.div
