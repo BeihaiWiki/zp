@@ -1,0 +1,168 @@
+import React from 'react';
+import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import { User, MapPin, Calendar, Award, ArrowRight } from 'lucide-react';
+
+const AboutSection: React.FC = () => {
+  const experiences = [
+    {
+      title: "全栈开发工程师",
+      company: "创新科技有限公司",
+      period: "2024.06 - 至今",
+      description: "负责Web应用的前后端开发，优化系统架构",
+      tech: ["React", "Node.js", "MongoDB", "AWS"]
+    },
+    {
+      title: "前端开发实习生",
+      company: "字节跳动",
+      period: "2023.07 - 2023.09",
+      description: "参与XX项目的前端开发，实现多个核心功能模块",
+      tech: ["Vue.js", "TypeScript", "Vite", "Git"]
+    },
+    {
+      title: "算法竞赛选手",
+      company: "ACM-ICPC",
+      period: "2022.09 - 2023.05",
+      description: "参加多项算法竞赛，获得省级奖项",
+      tech: ["C++", "Python", "算法设计"]
+    }
+  ];
+
+  const skills = [
+    { category: "前端技术", items: ["React", "Vue.js", "TypeScript", "Tailwind CSS", "Next.js"] },
+    { category: "后端技术", items: ["Node.js", "Python", "Java", "MySQL", "MongoDB", "Redis"] },
+    { category: "AI/ML", items: ["TensorFlow", "PyTorch", "LangChain", "OpenAI API", "LLM"] },
+    { category: "工具", items: ["Git", "Docker", "AWS", "CI/CD", "Linux"] }
+  ];
+
+  return (
+    <section className="py-20 relative">
+      <div className="container mx-auto px-6">
+        {/* 标题 */}
+        <motion.div
+          initial={{ opacity: 0, y: 50 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true }}
+          className="text-center mb-16"
+        >
+          <h2 className="text-3xl md:text-4xl font-bold mb-4">
+            <span className="text-gradient">关于我</span>
+          </h2>
+          <p className="text-dark-text-secondary max-w-2xl mx-auto">
+            计算机科学专业，热爱编程，享受创造的乐趣
+          </p>
+        </motion.div>
+
+        {/* 个人介绍卡片 */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-20">
+          <motion.div
+            initial={{ opacity: 0, x: -50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+            className="space-y-6"
+          >
+            <div className="flex items-center space-x-4 text-dark-text-secondary">
+              <User className="w-5 h-5 text-accent-purple" />
+              <span>杨旭 / 全栈开发工程师</span>
+            </div>
+            <div className="flex items-center space-x-4 text-dark-text-secondary">
+              <MapPin className="w-5 h-5 text-accent-purple" />
+              <span>北京 / 中国</span>
+            </div>
+            <div className="flex items-center space-x-4 text-dark-text-secondary">
+              <Calendar className="w-5 h-5 text-accent-purple" />
+              <span>2025年毕业</span>
+            </div>
+            <p className="text-dark-text-primary leading-relaxed">
+              热衷于将创意转化为优雅的代码。在前端开发、后端架构和AI应用领域有丰富的经验。
+              相信技术的力量能够改变世界，致力于创造有价值的产品。
+            </p>
+            <Link
+              to="/about"
+              className="btn-primary inline-flex items-center group"
+              data-cursor-hover
+              data-cursor-text="了解更多"
+            >
+              了解更多
+              <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            </Link>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, x: 50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+            className="magnetic-border"
+          >
+            <div className="p-8">
+              <h3 className="text-2xl font-bold text-dark-text-primary mb-6">技能概览</h3>
+              <div className="grid grid-cols-2 gap-6">
+                {skills.map((skillGroup, index) => (
+                  <div key={index} className="space-y-3">
+                    <h4 className="font-semibold text-accent-purple">{skillGroup.category}</h4>
+                    <div className="flex flex-wrap gap-2">
+                      {skillGroup.items.map((skill, idx) => (
+                        <span
+                          key={idx}
+                          className="px-3 py-1 rounded-full text-xs glass text-dark-text-secondary"
+                        >
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </motion.div>
+        </div>
+
+        {/* 经历时间线预览 */}
+        <motion.div
+          initial={{ opacity: 0, y: 50 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true }}
+        >
+          <h3 className="text-2xl font-bold text-dark-text-primary mb-8 text-center">经历概览</h3>
+          <div className="space-y-6 max-w-4xl mx-auto">
+            {experiences.map((exp, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, x: -50 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
+                viewport={{ once: true }}
+                className="magnetic-border"
+              >
+                <div className="p-6">
+                  <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-3">
+                    <h4 className="text-lg font-semibold text-dark-text-primary">{exp.title}</h4>
+                    <span className="text-sm text-dark-text-secondary mt-1 md:mt-0">{exp.period}</span>
+                  </div>
+                  <p className="text-accent-purple mb-2">{exp.company}</p>
+                  <p className="text-dark-text-secondary text-sm mb-3">{exp.description}</p>
+                  <div className="flex flex-wrap gap-2">
+                    {exp.tech.map((tech, idx) => (
+                      <span
+                        key={idx}
+                        className="text-xs px-2 py-1 rounded bg-accent-purple/10 text-accent-purple"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+};
+
+export default AboutSection;
