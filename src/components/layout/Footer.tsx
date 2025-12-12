@@ -4,9 +4,9 @@ import { Github, Linkedin, Mail } from 'lucide-react';
 const Footer: React.FC = () => {
 
   const socialLinks = [
-    { icon: Github, href: 'https://github.com/yourusername', label: 'GitHub' },
+    { icon: Github, href: 'https://github.com/BeihaiWiki', label: 'GitHub' },
     { icon: Linkedin, href: 'https://linkedin.com/in/yourusername', label: 'LinkedIn' },
-    { icon: Mail, href: 'mailto:your.email@example.com', label: 'Email' },
+    { icon: Mail, href: 'mailto:blog@beihai.wiki', label: 'Email' },
   ];
 
   return (
@@ -57,7 +57,7 @@ const Footer: React.FC = () => {
                 </a>
               </li>
               <li>
-                <a href="mailto:your.email@example.com" className="text-dark-text-secondary hover:text-accent-purple transition-colors text-sm">
+                <a href="mailto:blog@beihai.wiki" className="text-dark-text-secondary hover:text-accent-purple transition-colors text-sm">
                   联系方式
                 </a>
               </li>

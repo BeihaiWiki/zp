@@ -1,6 +1,5 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
 import { User, MapPin, Calendar, Award, ArrowRight } from 'lucide-react';
 
 const AboutSection: React.FC = () => {
@@ -50,7 +49,7 @@ const AboutSection: React.FC = () => {
             <span className="text-gradient">关于我</span>
           </h2>
           <p className="text-dark-text-secondary max-w-2xl mx-auto">
-            计算机科学专业，热爱编程，享受创造的乐趣
+            软件工程专业，热爱编程，享受创造的乐趣
           </p>
         </motion.div>
 
@@ -65,29 +64,31 @@ const AboutSection: React.FC = () => {
           >
             <div className="flex items-center space-x-4 text-dark-text-secondary">
               <User className="w-5 h-5 text-accent-purple" />
-              <span>杨旭 / 全栈开发工程师</span>
+              <span>岳耀辉 / 全栈开发工程师</span>
             </div>
             <div className="flex items-center space-x-4 text-dark-text-secondary">
               <MapPin className="w-5 h-5 text-accent-purple" />
-              <span>北京 / 中国</span>
+              <span>山东 / 中国</span>
             </div>
             <div className="flex items-center space-x-4 text-dark-text-secondary">
               <Calendar className="w-5 h-5 text-accent-purple" />
-              <span>2025年毕业</span>
+              <span>2026年毕业</span>
             </div>
             <p className="text-dark-text-primary leading-relaxed">
               热衷于将创意转化为优雅的代码。在前端开发、后端架构和AI应用领域有丰富的经验。
-              相信技术的力量能够改变世界，致力于创造有价值的产品。
+              相信技术的力量能够改变世界，擅长使用AI去创造提高生产力，致力于创造有趣的产品。
             </p>
-            <Link
-              to="/about"
+            <a
+              href="https://blog.beihai.wiki/about/"
+              target="_blank"
+              rel="noopener noreferrer"
               className="btn-primary inline-flex items-center group"
               data-cursor-hover
               data-cursor-text="了解更多"
             >
               了解更多
               <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </Link>
+            </a>
           </motion.div>
 
           <motion.div

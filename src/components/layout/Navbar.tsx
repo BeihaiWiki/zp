@@ -6,6 +6,7 @@ import { Menu, X, Github, Linkedin, Mail } from 'lucide-react';
 const Navbar: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('home');
   const location = useLocation();
 
   // 处理锚点点击，实现平滑滚动
@@ -27,23 +28,47 @@ const Navbar: React.FC = () => {
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
+
+      // Determine which section is currently in view
+      const sections = ['about', 'projects', 'skills', 'contact'];
+      const scrollPosition = window.scrollY + 100;
+
+      // If we're at the top of the page, set active section to home
+      if (window.scrollY < 50) {
+        setActiveSection('home');
+        return;
+      }
+
+      for (const section of sections) {
+        const element = document.getElementById(section);
+        if (element) {
+          const { offsetTop, offsetHeight } = element;
+          if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
+            setActiveSection(section);
+            break;
+          }
+        }
+      }
     };
+
     window.addEventListener('scroll', handleScroll);
+    // Initial check
+    handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const navItems = [
-    { name: '首页', path: '/' },
-    { name: '关于', path: '#about' },
-    { name: '项目', path: '#projects' },
-    { name: '技能', path: '#skills' },
-    { name: '联系', path: '#contact' },
+    { name: '首页', path: '/', section: 'home' },
+    { name: '关于', path: '#about', section: 'about' },
+    { name: '项目', path: '#projects', section: 'projects' },
+    { name: '技能', path: '#skills', section: 'skills' },
+    { name: '联系', path: '#contact', section: 'contact' },
   ];
 
   const socialLinks = [
-    { icon: Github, href: 'https://github.com/yourusername', label: 'GitHub' },
+    { icon: Github, href: 'https://github.com/BeihaiWiki', label: 'GitHub' },
     { icon: Linkedin, href: 'https://linkedin.com/in/yourusername', label: 'LinkedIn' },
-    { icon: Mail, href: 'mailto:your.email@example.com', label: 'Email' },
+    { icon: Mail, href: 'mailto:blog@beihai.wiki', label: 'Email' },
   ];
 
   return (
@@ -72,28 +97,34 @@ const Navbar: React.FC = () => {
 
             {/* Desktop Navigation */}
             <div className="hidden md:flex items-center space-x-8">
-              {navItems.map((item) => (
-                <a
-                  key={item.name}
-                  href={item.path}
-                  onClick={(e) => handleNavClick(e, item.path)}
-                  className={`relative text-sm font-medium transition-colors hover:text-accent-purple ${
-                    (location.pathname === item.path || (item.path.startsWith('#') && location.pathname === '/')) ? 'text-accent-purple' : 'text-dark-text-secondary'
-                  }`}
-                  data-cursor-hover
-                  data-cursor-text={item.name}
-                >
-                  {item.name}
-                  {(location.pathname === item.path || (item.path.startsWith('#') && location.pathname === '/')) && (
-                    <motion.div
-                      layoutId="nav-underline"
-                      className="absolute -bottom-1 left-0 right-0 h-0.5 bg-gradient-primary"
-                      initial={false}
-                      transition={{ type: "spring", stiffness: 500, damping: 30 }}
-                    />
-                  )}
-                </a>
-              ))}
+              {navItems.map((item) => {
+                const isActive = item.section === 'home'
+                  ? (activeSection === 'home' && location.pathname === '/')
+                  : activeSection === item.section;
+
+                return (
+                  <a
+                    key={item.name}
+                    href={item.path}
+                    onClick={(e) => handleNavClick(e, item.path)}
+                    className={`relative text-sm font-medium transition-colors hover:text-accent-purple ${
+                      isActive ? 'text-accent-emerald' : 'text-dark-text-secondary'
+                    }`}
+                    data-cursor-hover
+                    data-cursor-text={item.name}
+                  >
+                    {item.name}
+                    {isActive && (
+                      <motion.div
+                        layoutId="nav-underline"
+                        className="absolute -bottom-1 left-0 right-0 h-0.5 bg-gradient-primary"
+                        initial={false}
+                        transition={{ type: "spring", stiffness: 500, damping: 30 }}
+                      />
+                    )}
+                  </a>
+                );
+              })}
             </div>
 
             {/* Social Links & Mobile Menu */}
@@ -141,18 +172,24 @@ const Navbar: React.FC = () => {
           style={{ overflow: 'hidden' }}
         >
           <div className="px-6 py-4 space-y-3">
-            {navItems.map((item) => (
-              <a
-                key={item.name}
-                href={item.path}
-                onClick={(e) => handleNavClick(e, item.path)}
-                className={`block py-2 text-sm font-medium transition-colors hover:text-accent-purple ${
-                  (location.pathname === item.path || (item.path.startsWith('#') && location.pathname === '/')) ? 'text-accent-purple' : 'text-dark-text-secondary'
-                }`}
-              >
-                {item.name}
-              </a>
-            ))}
+            {navItems.map((item) => {
+                const isActive = item.section === 'home'
+                  ? (activeSection === 'home' && location.pathname === '/')
+                  : activeSection === item.section;
+
+                return (
+                  <a
+                    key={item.name}
+                    href={item.path}
+                    onClick={(e) => handleNavClick(e, item.path)}
+                    className={`block py-2 text-sm font-medium transition-colors hover:text-accent-emerald ${
+                      isActive ? 'text-accent-emerald' : 'text-dark-text-secondary'
+                    }`}
+                  >
+                    {item.name}
+                  </a>
+                );
+              })}
             <div className="flex items-center space-x-3 pt-4">
               {socialLinks.map((link) => (
                 <a

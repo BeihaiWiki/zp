@@ -16,7 +16,18 @@
         width: 100%;
         min-height: 100vh;
       }
+      /* 防止页面加载闪烁 */
+      #root:not(:empty) ~ .loading {
+        display: none;
+      }
     </style>
+    <script>
+      // 防止 FOUC (Flash of Unstyled Content)
+      document.documentElement.style.visibility = 'hidden';
+      window.addEventListener('load', function() {
+        document.documentElement.style.visibility = 'visible';
+      });
+    </script>
   </head>
   <body>
     <div id="root"></div>

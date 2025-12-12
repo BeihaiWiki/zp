@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { Download, Play, Sparkles } from 'lucide-react';
+import { Download, Play, Sparkles, Mail, Globe } from 'lucide-react';
 import TypewriterText from '../ui/TypewriterText';
 
 const HeroSection: React.FC = () => {
@@ -105,25 +105,26 @@ const HeroSection: React.FC = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.6 }}
         >
-          <Link
-            to="/projects"
+          <a
+            href="https://blog.beihai.wiki/"
+            target="_blank"
+            rel="noopener noreferrer"
             className="btn-primary group"
             data-cursor-hover
-            data-cursor-text="查看作品"
+            data-cursor-text="访问博客"
           >
-            <Play className="inline w-5 h-5 mr-2 group-hover:rotate-12 transition-transform" />
-            查看我的作品
-          </Link>
+            <Globe className="inline w-5 h-5 mr-2 group-hover:rotate-12 transition-transform" />
+            个人博客
+          </a>
 
           <a
-            href="/resume.pdf"
-            download
-            className="btn-secondary group"
+            href="#contact"
+            className="bg-gray-800/70 backdrop-blur-sm border border-gray-600 inline-flex items-center justify-center px-8 py-3 rounded-lg group hover:bg-gray-700/80 transition-all"
             data-cursor-hover
-            data-cursor-text="下载简历"
+            data-cursor-text="联系方式"
           >
-            <Download className="inline w-5 h-5 mr-2 group-hover:translate-y-1 transition-transform" />
-            下载简历
+            <Mail className="inline w-5 h-5 mr-2 group-hover:scale-110 transition-transform" />
+            联系我
           </a>
         </motion.div>
 

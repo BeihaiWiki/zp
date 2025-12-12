@@ -18,6 +18,8 @@
   body {
     @apply bg-dark-bg text-dark-text-primary antialiased;
     overflow-x: hidden;
+    /* 防止页面加载时闪烁 */
+    background-color: #0f0f23;
   }
 
   ::selection {
@@ -55,11 +57,11 @@
 
 @layer components {
   .btn-primary {
-    @apply relative px-8 py-3 font-medium text-white overflow-hidden rounded-lg bg-gradient-primary transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-purple-500/25 before:absolute before:inset-0 before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent before:translate-x-[-100%] hover:before:translate-x-[100%] before:transition-transform before:duration-700;
+    @apply relative px-6 sm:px-8 py-3 font-medium text-white overflow-hidden rounded-lg bg-gradient-primary transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-purple-500/25 before:absolute before:inset-0 before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent before:translate-x-[-100%] hover:before:translate-x-[100%] before:transition-transform before:duration-700 text-sm sm:text-base;
   }
 
   .btn-secondary {
-    @apply relative px-8 py-3 font-medium text-white overflow-hidden rounded-lg border border-glass-border glass transition-all duration-300 hover:scale-105 hover:bg-glass-border/20;
+    @apply relative px-6 sm:px-8 py-3 font-medium text-white overflow-hidden rounded-lg border border-glass-border glass transition-all duration-300 hover:scale-105 hover:bg-glass-border/20 text-sm sm:text-base;
   }
 
   .card-hover {
@@ -71,7 +73,7 @@
   }
 
   .magnetic-border {
-    @apply relative rounded-xl overflow-hidden before:absolute before:inset-0 before:p-[2px] before:bg-gradient-primary before:rounded-xl before:-z-10 after:absolute after:inset-[2px] after:bg-dark-bg after:rounded-lg after:-z-10;
+    @apply relative rounded-xl sm:rounded-2xl overflow-hidden before:absolute before:inset-0 before:p-[2px] before:bg-gradient-primary before:rounded-xl sm:before:rounded-2xl before:-z-10 after:absolute after:inset-[2px] after:bg-dark-bg after:rounded-lg sm:after:rounded-xl after:-z-10;
   }
 }
 
