@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Github, Linkedin, Mail } from 'lucide-react';
+import { Github, Mail } from 'lucide-react';
 
 const Footer: React.FC = () => {
   const location = useLocation();
@@ -24,8 +24,7 @@ const Footer: React.FC = () => {
 
   const socialLinks = [
     { icon: Github, href: 'https://github.com/BeihaiWiki', label: 'GitHub' },
-    { icon: Linkedin, href: 'https://linkedin.com/in/yourusername', label: 'LinkedIn' },
-    { icon: Mail, href: 'mailto:blog@beihai.wiki', label: 'Email' },
+    { icon: Mail, href: 'mailto:beihaiwiki@163.com', label: 'Email' },
   ];
 
   return (
@@ -91,7 +90,7 @@ const Footer: React.FC = () => {
               </li>
               <li>
                 <a href="mailto:blog@beihai.wiki" className="text-dark-text-secondary hover:text-accent-purple transition-colors text-sm">
-                  联系方式
+                  邮箱联系
                 </a>
               </li>
             </ul>
