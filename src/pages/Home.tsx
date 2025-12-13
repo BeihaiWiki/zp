@@ -3,7 +3,6 @@ import { motion } from 'framer-motion';
 import { Code, Zap, Palette } from 'lucide-react';
 import HeroSection from '../components/sections/HeroSection';
 import AboutSection from '../components/sections/AboutSection';
-import SkillsSection from '../components/sections/SkillsSection';
 import ContactSection from '../components/sections/ContactSection';
 import PortfolioShowcase from '../components/sections/PortfolioShowcase';
 
@@ -69,9 +68,6 @@ const Home: React.FC = () => {
 
       {/* Portfolio Showcase */}
       <PortfolioShowcase />
-
-      {/* Skills Section */}
-      <SkillsSection />
 
       {/* Contact CTA */}
       <ContactSection />

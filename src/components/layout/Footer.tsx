@@ -118,6 +118,15 @@ const Footer: React.FC = () => {
             </div>
           </div>
         </div>
+
+        {/* 版权信息 - 添加底部间距避免被音乐播放器遮挡 */}
+        <div className="border-t border-glass-border mt-6 pt-4 pb-20 md:pb-4">
+          <div className="text-center text-xs text-dark-text-secondary">
+            <p>
+              © 2025 YYH. 版权所有 | 使用 React & TypeScript 构建
+            </p>
+          </div>
+        </div>
       </div>
     </footer>
   );

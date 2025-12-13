@@ -14,7 +14,7 @@ const AboutSection: React.FC = () => {
     {
       title: "金砖国家机器学习与大数据赛项华东区域三等奖",
       company: "主办方：中华人民共和国教育部、金砖国家工商理事会",
-      period: "2024.06 - 至今",
+      period: "2023.07 - 2023.11",
       description: "负责：大数据全链路：环境搭建与集群运维、数据建模与洞察分析、可视化呈现、机器学习建模与优化。",
       tech: ["Docker", "Spark", "Python", "Matplotlib", "Seaborn", "机器学习"]
     },

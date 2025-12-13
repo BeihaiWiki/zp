@@ -39,7 +39,7 @@ const Navbar: React.FC = () => {
       setIsScrolled(window.scrollY > 20);
 
       // Determine which section is currently in view
-      const sections = ['about', 'projects', 'skills', 'contact'];
+      const sections = ['about', 'projects', 'contact'];
       const scrollPosition = window.scrollY + 100;
 
       // If we're at the top of the page, set active section to home
@@ -70,7 +70,6 @@ const Navbar: React.FC = () => {
     { name: '首页', path: '/', section: 'home' },
     { name: '关于', path: '#about', section: 'about' },
     { name: '项目', path: '#projects', section: 'projects' },
-    { name: '技能', path: '#skills', section: 'skills' },
     { name: '联系', path: '#contact', section: 'contact' },
   ];
 
@@ -104,8 +103,11 @@ const Navbar: React.FC = () => {
               YYH
             </Link>
 
+            {/* 占位元素，用于平衡导航项 */}
+            <div className="hidden md:block w-20"></div>
+
             {/* Desktop Navigation */}
-            <div className="hidden md:flex items-center space-x-8">
+            <div className="hidden md:absolute md:left-1/2 md:transform md:-translate-x-1/2 md:flex md:items-center md:space-x-8">
               {navItems.map((item) => {
                 const isActive = item.section === 'home'
                   ? (activeSection === 'home' && location.pathname === '/')
