@@ -78,8 +78,8 @@ const HeroSection: React.FC = () => {
               words={[
                 "全栈开发工程师",
                 "AI 应用开发者",
-                "创意技术专家",
-                "数字产品设计师"
+                "创意技术爱好者",
+                // "数字产品设计师"
               ]}
               className="text-4xl md:text-6xl"
             />

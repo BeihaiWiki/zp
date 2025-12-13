@@ -10,23 +10,19 @@ const BackgroundMusic: React.FC = () => {
 
   useEffect(() => {
     const audio = audioRef.current;
-    if (audio) {
-      // 设置音量为30%
-      audio.volume = 0.3;
-    }
+
+    // 音频播放结束事件监听
+    const handleEnded = () => {
+      // 音频播放结束，因为是循环播放，这个事件通常不会触发
+      console.log('音频播放结束');
+    };
 
     // 首次点击事件处理 - 播放音频
     const handleFirstInteraction = () => {
       if (!hasInteracted && audio) {
         setHasInteracted(true);
-        // 播放音频
-        audio.play().then(() => {
-          setIsPlaying(true);
-          console.log('用户点击后开始播放');
-        }).catch(() => {
-          setIsPlaying(false);
-          console.log('无法播放音频');
-        });
+        // 使用重试机制尝试播放
+        attemptPlay(audio, 2);
         // 移除全局点击监听器
         document.removeEventListener('click', handleFirstInteraction);
       }
@@ -39,6 +35,13 @@ const BackgroundMusic: React.FC = () => {
       setIsVisible(scrollY > 100);
     };
 
+    if (audio) {
+      // 设置音量为30%
+      audio.volume = 0.3;
+      // 添加音频事件监听
+      audio.addEventListener('ended', handleEnded);
+    }
+
     // 添加全局点击事件监听
     document.addEventListener('click', handleFirstInteraction);
     window.addEventListener('scroll', handleScrollVisibility, { passive: true });
@@ -47,8 +50,39 @@ const BackgroundMusic: React.FC = () => {
     return () => {
       document.removeEventListener('click', handleFirstInteraction);
       window.removeEventListener('scroll', handleScrollVisibility);
+      if (audio) {
+        audio.removeEventListener('ended', handleEnded);
+      }
     };
   }, []);
+
+  // 尝试播放音频的辅助函数
+  const attemptPlay = (audio: HTMLAudioElement, retries = 2) => {
+    const playPromise = audio.play();
+    if (playPromise !== undefined) {
+      playPromise
+        .then(() => {
+          setIsPlaying(true);
+          setHasInteracted(true);
+          console.log('播放成功');
+        })
+        .catch((error) => {
+          console.error(`播放失败 (剩余重试次数: ${retries}):`, error);
+
+          if (retries > 0) {
+            // 如果有重试机会，先加载再重试
+            audio.currentTime = 0;
+            setTimeout(() => {
+              attemptPlay(audio, retries - 1);
+            }, 500);
+          } else {
+            setIsPlaying(false);
+            // 最后一次重试失败，尝试重新加载音频
+            audio.load();
+          }
+        });
+    }
+  };
 
   const togglePlay = () => {
     const audio = audioRef.current;
@@ -63,10 +97,10 @@ const BackgroundMusic: React.FC = () => {
         } else {
           // 确保音量设置正确
           audio.volume = 0.3;
-          audio.play();
-          setIsPlaying(true);
-          // 确保标记为已交互
-          setHasInteracted(true);
+          // 确保音频已准备就绪
+          audio.currentTime = 0;
+          // 尝试播放，最多重试2次
+          attemptPlay(audio);
         }
         setIsTransitioning(false);
       }, 600);

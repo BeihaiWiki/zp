@@ -5,33 +5,53 @@ import { User, MapPin, Calendar, ArrowRight } from 'lucide-react';
 const AboutSection: React.FC = () => {
   const experiences = [
     {
-      title: "全栈开发工程师",
-      company: "创新科技有限公司",
+      title: "大数据应用开发省级二等奖",
+      company: "主办方：江苏省教育厅",
+      period: "2024.01 - 2024.09",
+      description: "负责：数据处理与分析模块，开发可解释机器学习模型，精准识别潜在模式并实现业务预测",
+      tech: ["Hadoop", "Spark", "数据处理", "数据分析", "数据挖掘", "机器学习"]
+    },
+    {
+      title: "金砖国家机器学习与大数据赛项华东区域三等奖",
+      company: "主办方：中华人民共和国教育部、金砖国家工商理事会",
       period: "2024.06 - 至今",
-      description: "负责Web应用的前后端开发，优化系统架构",
-      tech: ["React", "Node.js", "MongoDB", "AWS"]
+      description: "负责：大数据全链路：环境搭建与集群运维、数据建模与洞察分析、可视化呈现、机器学习建模与优化。",
+      tech: ["Docker", "Spark", "Python", "Matplotlib", "Seaborn", "机器学习"]
     },
     {
-      title: "前端开发实习生",
-      company: "字节跳动",
-      period: "2023.07 - 2023.09",
-      description: "参与XX项目的前端开发，实现多个核心功能模块",
-      tech: ["Vue.js", "TypeScript", "Vite", "Git"]
-    },
-    {
-      title: "算法竞赛选手",
-      company: "ACM-ICPC",
+      title: "大数据技术与应用省级二等奖",
+      company: "主办方：江苏省教育厅",
       period: "2022.09 - 2023.05",
-      description: "参加多项算法竞赛，获得省级奖项",
-      tech: ["C++", "Python", "算法设计"]
+      description: "负责：数据处理与分析模块及 Flink 实时流计算，涵盖数据清洗、预处理、Hadoop 入库，以及 Hive ODS、DWD、DWS 分层建模与指标计算。",
+      tech: ["Hadoop", "Spark", "Flink", "Sqoop", "Kafka", "Flume", "Hive"]
     }
   ];
 
   const skills = [
-    { category: "前端技术", items: ["React", "Vue.js", "TypeScript", "Tailwind CSS", "Next.js"] },
-    { category: "后端技术", items: ["Node.js", "Python", "Java", "MySQL", "MongoDB", "Redis"] },
-    { category: "AI/ML", items: ["TensorFlow", "PyTorch", "LangChain", "OpenAI API", "LLM"] },
-    { category: "工具", items: ["Git", "Docker", "AWS", "CI/CD", "Linux"] }
+    {
+      category: "前端技术栈",
+      items: ["HTML5", "CSS3", "JavaScript", "React", "Vue", "TypeScript", "Tailwind CSS", "Pinia", "Vite"]
+    },
+    {
+      category: "Java技术栈",
+      items: ["Java", "SpringBoot", "SpringCloud", "Nacos", "OpenFeign", "Gateway", "Sentinel", "RocketMQ"]
+    },
+    {
+      category: "数据库",
+      items: ["MySQL", "MongoDB", "Redis", "PostgreSQL"]
+    },
+    {
+      category: "大数据技术",
+      items: ["Hadoop", "Spark", "Flink", "Hive", "Kafka", "Flume", "Azkaban", "Zookeeper", "Sqoop", "DolphinScheduler"]
+    },
+    {
+      category: "AI工具",
+      items: ["ClaudeCode", "Cursor", "Windsurf"]
+    },
+    {
+      category: "工具&平台",
+      items: ["Git", "Docker", "Nginx", "Ollma", "Hugging Face"]
+    }
   ];
 
   return (
@@ -100,7 +120,7 @@ const AboutSection: React.FC = () => {
           >
             <div className="p-8">
               <h3 className="text-2xl font-bold text-dark-text-primary mb-6">技能概览</h3>
-              <div className="grid grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {skills.map((skillGroup, index) => (
                   <div key={index} className="space-y-3">
                     <h4 className="font-semibold text-accent-purple">{skillGroup.category}</h4>

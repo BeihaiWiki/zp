@@ -1,7 +1,26 @@
 import React from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { Github, Linkedin, Mail } from 'lucide-react';
 
 const Footer: React.FC = () => {
+  const location = useLocation();
+
+  // 处理项目展示点击
+  const handleProjectsClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    // 如果已经在首页，直接滚动到项目部分
+    if (location.pathname === '/') {
+      e.preventDefault();
+      const element = document.getElementById('projects');
+      if (element) {
+        element.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+      }
+    }
+    // 如果在其他页面，Link 组件会自动跳转到 /#projects
+    // 到达首页后，App 组件或 Navbar 中的滚动处理会处理锚点
+  };
 
   const socialLinks = [
     { icon: Github, href: 'https://github.com/BeihaiWiki', label: 'GitHub' },
@@ -42,17 +61,31 @@ const Footer: React.FC = () => {
             <h4 className="text-lg font-semibold text-dark-text-primary">快速链接</h4>
             <ul className="space-y-2">
               <li>
-                <a href="/about" className="text-dark-text-secondary hover:text-accent-purple transition-colors text-sm">
+                <a
+                  href="https://blog.beihai.wiki/about/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-dark-text-secondary hover:text-accent-purple transition-colors text-sm"
+                >
                   关于我
                 </a>
               </li>
               <li>
-                <a href="/projects" className="text-dark-text-secondary hover:text-accent-purple transition-colors text-sm">
+                <Link
+                  to="/#projects"
+                  onClick={handleProjectsClick}
+                  className="text-dark-text-secondary hover:text-accent-purple transition-colors text-sm"
+                >
                   项目展示
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="/blog" className="text-dark-text-secondary hover:text-accent-purple transition-colors text-sm">
+                <a
+                  href="https://blog.beihai.wiki"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-dark-text-secondary hover:text-accent-purple transition-colors text-sm"
+                >
                   技术博客
                 </a>
               </li>
