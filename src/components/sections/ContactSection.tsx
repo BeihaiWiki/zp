@@ -126,13 +126,19 @@ ${formData.message}
                     </label>
                     <div className="px-3.5 pb-2">
                       <div className="relative">
-                        <User className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-accent-purple/60" />
+                        <User className={`absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 transition-colors duration-200 peer-focus:text-accent-purple ${
+                          formData.name ? 'text-accent-purple' : 'text-accent-purple/60'
+                        }`} />
                         <input
                           type="text"
                           required
                           value={formData.name}
                           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                          className="w-full pl-9 pr-3 py-1.5 bg-dark-bg/50 border border-glass-border/50 rounded-lg focus:outline-none focus:border-accent-purple focus:bg-dark-bg/70 transition-all text-white placeholder-dark-text-secondary/60 text-sm"
+                          className={`w-full pl-9 pr-3 py-1.5 transition-all duration-200 text-sm rounded-lg focus:outline-none resize-none peer ${
+                            formData.name
+                              ? 'bg-dark-bg/70 border border-accent-purple/50 text-white'
+                              : 'bg-dark-bg/30 border border-glass-border/30 text-white placeholder-dark-text-secondary/60'
+                          } focus:bg-dark-bg/70 focus:border-accent-purple/50`}
                           placeholder="请输入您的姓名"
                         />
                       </div>
@@ -145,13 +151,19 @@ ${formData.message}
                     </label>
                     <div className="px-3.5 pb-2">
                       <div className="relative">
-                        <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-accent-purple/60" />
+                        <Mail className={`absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 transition-colors duration-200 peer-focus:text-accent-purple ${
+                          formData.email ? 'text-accent-purple' : 'text-accent-purple/60'
+                        }`} />
                         <input
                           type="email"
                           required
                           value={formData.email}
                           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                          className="w-full pl-9 pr-3 py-1.5 bg-dark-bg/50 border border-glass-border/50 rounded-lg focus:outline-none focus:border-accent-purple focus:bg-dark-bg/70 transition-all text-white placeholder-dark-text-secondary/60 text-sm"
+                          className={`w-full pl-9 pr-3 py-1.5 transition-all duration-200 text-sm rounded-lg focus:outline-none resize-none peer ${
+                            formData.email
+                              ? 'bg-dark-bg/70 border border-accent-purple/50 text-white'
+                              : 'bg-dark-bg/30 border border-glass-border/30 text-white placeholder-dark-text-secondary/60'
+                          } focus:bg-dark-bg/70 focus:border-accent-purple/50`}
                           placeholder="your@email.com"
                         />
                       </div>
@@ -164,13 +176,19 @@ ${formData.message}
                     </label>
                     <div className="px-3.5 pb-2">
                       <div className="relative">
-                        <MessageSquare className="absolute left-3 top-1.5 w-4 h-4 text-accent-purple/60" />
+                        <MessageSquare className={`absolute left-3 top-1.5 w-4 h-4 transition-colors duration-200 peer-focus:text-accent-purple ${
+                          formData.message ? 'text-accent-purple' : 'text-accent-purple/60'
+                        }`} />
                         <textarea
                           required
                           rows={3}
                           value={formData.message}
                           onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                          className="w-full pl-9 pr-3 py-1.5 bg-dark-bg/50 border border-glass-border/50 rounded-lg focus:outline-none focus:border-accent-purple focus:bg-dark-bg/70 transition-all text-white resize-none placeholder-dark-text-secondary/60 text-sm"
+                          className={`w-full pl-9 pr-3 py-1.5 transition-all duration-200 text-sm rounded-lg focus:outline-none resize-none peer ${
+                            formData.message
+                              ? 'bg-dark-bg/70 border border-accent-purple/50 text-white'
+                              : 'bg-dark-bg/30 border border-glass-border/30 text-white placeholder-dark-text-secondary/60'
+                          } focus:bg-dark-bg/70 focus:border-accent-purple/50`}
                           placeholder="请输入您的留言..."
                         />
                       </div>
