@@ -11,41 +11,21 @@ const BackgroundMusic: React.FC = () => {
   useEffect(() => {
     const audio = audioRef.current;
     if (audio) {
-      // 设置音量为0（静音）开始播放，以绕过浏览器限制
-      audio.volume = 0;
-
-      // 尝试静音播放
-      const playSilent = () => {
-        audio.play().then(() => {
-          setIsPlaying(true);
-          console.log('音频开始静音播放');
-        }).catch(() => {
-          setIsPlaying(false);
-          console.log('无法静音播放');
-        });
-      };
-
-      playSilent();
+      // 设置音量为30%
+      audio.volume = 0.3;
     }
 
-    // 首次点击事件处理 - 恢复音量
+    // 首次点击事件处理 - 播放音频
     const handleFirstInteraction = () => {
-      if (!hasInteracted && audio && isPlaying) {
+      if (!hasInteracted && audio) {
         setHasInteracted(true);
-        // 恢复音量到30%
-        audio.volume = 0.3;
-        console.log('点击后恢复音量');
-        // 移除全局点击监听器
-        document.removeEventListener('click', handleFirstInteraction);
-      } else if (!hasInteracted && audio && !isPlaying) {
-        setHasInteracted(true);
-        // 如果静音播放失败，尝试正常播放
-        audio.volume = 0.3;
+        // 播放音频
         audio.play().then(() => {
           setIsPlaying(true);
-          console.log('用户点击后正常播放');
+          console.log('用户点击后开始播放');
         }).catch(() => {
           setIsPlaying(false);
+          console.log('无法播放音频');
         });
         // 移除全局点击监听器
         document.removeEventListener('click', handleFirstInteraction);
