@@ -2,37 +2,71 @@ import React, { useState, useRef, useEffect } from 'react';
 import { Music } from 'lucide-react';
 
 const BackgroundMusic: React.FC = () => {
-  const [isPlaying, setIsPlaying] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
   const [isTransitioning, setIsTransitioning] = useState(false);
+  const [hasInteracted, setHasInteracted] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
 
   useEffect(() => {
     const audio = audioRef.current;
     if (audio) {
-      // 设置音量为30%
-      audio.volume = 0.3;
+      // 设置音量为0（静音）开始播放，以绕过浏览器限制
+      audio.volume = 0;
 
-      // 直接尝试播放
-      audio.play().then(() => {
-        setIsPlaying(true);
-      }).catch(() => {
-        setIsPlaying(false);
-      });
+      // 尝试静音播放
+      const playSilent = () => {
+        audio.play().then(() => {
+          setIsPlaying(true);
+          console.log('音频开始静音播放');
+        }).catch(() => {
+          setIsPlaying(false);
+          console.log('无法静音播放');
+        });
+      };
+
+      playSilent();
     }
 
-    // 监听滚动事件
-    const handleScroll = () => {
+    // 首次点击事件处理 - 恢复音量
+    const handleFirstInteraction = () => {
+      if (!hasInteracted && audio && isPlaying) {
+        setHasInteracted(true);
+        // 恢复音量到30%
+        audio.volume = 0.3;
+        console.log('点击后恢复音量');
+        // 移除全局点击监听器
+        document.removeEventListener('click', handleFirstInteraction);
+      } else if (!hasInteracted && audio && !isPlaying) {
+        setHasInteracted(true);
+        // 如果静音播放失败，尝试正常播放
+        audio.volume = 0.3;
+        audio.play().then(() => {
+          setIsPlaying(true);
+          console.log('用户点击后正常播放');
+        }).catch(() => {
+          setIsPlaying(false);
+        });
+        // 移除全局点击监听器
+        document.removeEventListener('click', handleFirstInteraction);
+      }
+    };
+
+    // 监听滚动事件（用于显示播放器）
+    const handleScrollVisibility = () => {
       const scrollY = window.scrollY;
       // 只要离开首屏（超过100px）就显示按钮
       setIsVisible(scrollY > 100);
     };
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll(); // 初始检查
+    // 添加全局点击事件监听
+    document.addEventListener('click', handleFirstInteraction);
+    window.addEventListener('scroll', handleScrollVisibility, { passive: true });
+    handleScrollVisibility(); // 初始检查
 
     return () => {
-      window.removeEventListener('scroll', handleScroll);
+      document.removeEventListener('click', handleFirstInteraction);
+      window.removeEventListener('scroll', handleScrollVisibility);
     };
   }, []);
 
@@ -47,8 +81,12 @@ const BackgroundMusic: React.FC = () => {
           audio.pause();
           setIsPlaying(false);
         } else {
+          // 确保音量设置正确
+          audio.volume = 0.3;
           audio.play();
           setIsPlaying(true);
+          // 确保标记为已交互
+          setHasInteracted(true);
         }
         setIsTransitioning(false);
       }, 600);
