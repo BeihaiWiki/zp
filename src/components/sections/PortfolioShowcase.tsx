@@ -8,7 +8,7 @@ const PortfolioShowcase: React.FC = () => {
       title: '基于多模态融合的电影推荐系统',
       description: '基于用户画像和多模态数据（文本、图像、音频）进行个性化电影推荐，并且制作了美观的前端界面',
       image: 'https://piccode.beihai.wiki/image/project/movie-recommender/movie_01.webp',
-      tech: ['SpringBoot', 'Redis', 'Mysql', 'Minio', 'FFmpeg', 'LLM', 'Python', 'Flask'],
+      tech: ['SpringBoot', 'Redis', 'Mysql', 'Minio', 'FFmpeg', 'LLM', 'Python', 'Flask', 'Vue3', 'Pinia'],
       github: 'https://github.com',
       demo: 'https://blog.beihai.wiki'
     },
@@ -135,7 +135,7 @@ const PortfolioShowcase: React.FC = () => {
                   {project.tech.map((tech, techIndex) => (
                     <span
                       key={techIndex}
-                      className="px-3 py-1 md:px-4 md:py-2 text-xs md:text-sm rounded-full glass text-dark-text-primary font-medium"
+                      className="px-3 py-1 md:px-4 md:py-2 text-xs md:text-sm rounded-full bg-gray-800/50 backdrop-blur-sm border border-gray-700/50 text-gray-300 font-medium hover:bg-gray-700/50 hover:text-gray-200 transition-all duration-300"
                     >
                       {tech}
                     </span>
