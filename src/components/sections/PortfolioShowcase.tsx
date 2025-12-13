@@ -90,12 +90,12 @@ const PortfolioShowcase: React.FC = () => {
                         <div className="w-16 sm:w-24"></div>
                       </div>
 
-                      {/* 项目截图 - 使用padding-top实现16:9比例 */}
-                      <div className="relative w-full" style={{ paddingTop: '56.25%' }}>
+                      {/* 项目截图 - 自适应高度 */}
+                      <div className="relative w-full">
                         <motion.img
                           src={project.image}
                           alt={project.title}
-                          className="absolute inset-0 w-full h-full object-contain bg-black"
+                          className="w-full h-auto max-h-[28rem] object-contain bg-black"
                           whileHover={{ scale: 1.03 }}
                           transition={{ duration: 0.3 }}
                         />
