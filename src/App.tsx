@@ -9,6 +9,7 @@ import Blog from './pages/Blog';
 import About from './pages/About';
 import ThreeScene from './components/ui/ThreeScene';
 import LoadingScreen from './components/ui/LoadingScreen';
+import BackgroundMusic from './components/ui/BackgroundMusic';
 import './styles/globals.css';
 
 const App: React.FC = () => {
@@ -56,6 +57,9 @@ const App: React.FC = () => {
 
         {/* 页脚 */}
         <Footer />
+
+        {/* 背景音乐 */}
+        <BackgroundMusic />
       </div>
     </Router>
   );
