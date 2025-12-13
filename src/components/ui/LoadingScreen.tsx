@@ -61,21 +61,21 @@ const LoadingScreen: React.FC<{ isLoading: boolean }> = ({ isLoading }) => {
           </div>
         </div>
 
+        {/* 加载文字 */}
+        <div className="absolute -bottom-16 left-1/2 transform -translate-x-1/2">
+          <p className="text-amber-400 text-sm font-medium tracking-wider animate-pulse">
+            LOADING UNIVERSE...
+          </p>
+        </div>
+
         {/* 加载进度条 */}
-        <div className="absolute -bottom-12 left-0 right-0">
-          <div className="w-48 h-1 bg-gray-800 rounded-full overflow-hidden">
+        <div className="absolute -bottom-24 left-1/2 transform -translate-x-1/2">
+          <div className="w-32 h-1 bg-gray-800 rounded-full overflow-hidden">
             <div
               className="h-full bg-gradient-to-r from-amber-500 to-orange-500 transition-all duration-300 ease-out"
               style={{ width: `${progress}%` }}
             />
           </div>
-        </div>
-
-        {/* 加载文字 */}
-        <div className="absolute -bottom-20 left-0 right-0 text-center">
-          <p className="text-amber-400 text-sm font-medium tracking-wider animate-pulse">
-            LOADING UNIVERSE...
-          </p>
         </div>
       </div>
     </div>
