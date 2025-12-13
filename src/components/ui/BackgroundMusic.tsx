@@ -24,8 +24,8 @@ const BackgroundMusic: React.FC = () => {
     // 监听滚动事件
     const handleScroll = () => {
       const scrollY = window.scrollY;
-      // 当滚动超过300px时显示按钮
-      setIsVisible(scrollY > 300);
+      // 只要离开首屏（超过100px）就显示按钮
+      setIsVisible(scrollY > 100);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
